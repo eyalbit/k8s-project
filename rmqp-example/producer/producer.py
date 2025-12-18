@@ -1,4 +1,4 @@
-import pika, logging, sys, argparse
+import pika, logging, sys, argparse, os
 from argparse import RawTextHelpFormatter
 from time import sleep
 
@@ -14,10 +14,11 @@ if __name__ == '__main__':
 
     args = parser.parse_args()
     if args.port == None:
-        print "Missing required argument: -p/--port"
+        print("Missing required argument: -p/--port") 
         sys.exit(1)
+    
     if args.server == None:
-        print "Missing required argument: -s/--server"
+        print("Missing required argument: -s/--server")  
         sys.exit(1)
 
     # sleep a few seconds to allow RabbitMQ server to come up
@@ -25,7 +26,12 @@ if __name__ == '__main__':
 
     logging.basicConfig(level=logging.INFO)
     LOG = logging.getLogger(__name__)
-    credentials = pika.PlainCredentials('guest', 'guest')
+
+    # Get credentials from environment variables or use defaults
+    rabbitmq_user = os.getenv('RABBITMQ_USER', 'guest')
+    rabbitmq_pass = os.getenv('RABBITMQ_PASS', 'guest')
+
+    credentials = pika.PlainCredentials(rabbitmq_user, rabbitmq_pass)
     parameters = pika.ConnectionParameters(args.server,
                                            int(args.port),
                                            '/',
@@ -38,12 +44,21 @@ if __name__ == '__main__':
     # Turn on delivery confirmations
     channel.confirm_delivery()
 
-    for i in range(0, int(args.repeat)):
-        if channel.basic_publish('', q_name, args.message):
-            LOG.info('Message has been delivered')
-        else:
-            LOG.warning('Message NOT delivered')
+    # לולאה אינסופית!
+    counter = 0
+    while True:
+        counter += 1
+        message = "{} - Message #{}".format(args.message, counter)
 
-        sleep(2)
+        try:
+            channel.basic_publish(
+                exchange='',
+                routing_key=q_name,
+                body=message,
+                properties=pika.BasicProperties(delivery_mode=2)
+            )
+            LOG.info('Message #{} has been delivered: {}'.format(counter, message))
+        except Exception as e:
+            LOG.warning('Message #{} NOT delivered: {}'.format(counter, e))
 
-    connection.close()
+        sleep(2)  # המתנה של 2 שניות בין הודעות

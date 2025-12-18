@@ -1,0 +1,17 @@
+{
+  "$schema" : "https://json-schema.org/draft/2020-12/schema",
+  "$id" : "https://default/producer/1.0.0/extra-values.schema.json",
+  "x-generated-by" : "helm-values 0.6.0",
+  "x-generated-at" : "2025-12-11T10:00:15Z",
+  "title" : "Extra configuration for packaged chart producer:1.0.0",
+  "description" : "\n\\n",
+  "properties" : {
+    "global" : {
+      "$ref" : "aggregated-values.schema.json#/properties/global"
+    },
+    "producer" : {
+      "$ref" : "aggregated-values.schema.json"
+    }
+  },
+  "additionalProperties" : false
+}

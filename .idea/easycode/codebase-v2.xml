@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="com.obiscr.chatgpt.settings.EasyCodeState">
+    <option name="projectFiles" value="$PROJECT_DIR$/helm-charts/consumer/templates/tests/test-connection.yaml;C:/Courses/project-1/helm-charts/consumer/templates/deployment.yaml;C:/Courses/project-1/helm-charts/consumer/Chart.yaml;C:/Courses/project-1/helm-charts/consumer/values.yaml;C:/Courses/project-1/helm-charts/producer-chart/templates/deployment.yaml;C:/Courses/project-1/helm-charts/producer-chart/Chart.yaml;C:/Courses/project-1/helm-charts/producer-chart/values.yaml;C:/Courses/project-1/helm-charts/rabbitmq-custom/templates/deployment.yaml;C:/Courses/project-1/helm-charts/rabbitmq-custom/templates/service.yaml;C:/Courses/project-1/helm-charts/rabbitmq-custom/Chart.yaml;C:/Courses/project-1/helm-charts/rabbitmq-custom/values.yaml;C:/Courses/project-1/rmqp-example/consumer/consumer.py;C:/Courses/project-1/rmqp-example/producer/producer.py;C:/Courses/project-1/rmqp-example/README.md" />
+  </component>
+</project>
