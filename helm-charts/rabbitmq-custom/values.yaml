@@ -1,0 +1,19 @@
+﻿replicaCount: 1
+image:
+  repository: rabbitmq
+  tag: "3.13-management"
+  pullPolicy: IfNotPresent
+auth:
+  username: admin
+  password: admin123
+service:
+  type: ClusterIP
+  amqpPort: 5672
+  managementPort: 15672
+resources:
+  limits:
+    cpu: 500m
+    memory: 512Mi
+  requests:
+    cpu: 250m
+    memory: 256Mi
