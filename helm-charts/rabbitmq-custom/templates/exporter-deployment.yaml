@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Chart.Name }}-exporter
+  labels:
+    app: {{ .Chart.Name }}-exporter
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: {{ .Chart.Name }}-exporter
+  template:
+    metadata:
+      labels:
+        app: {{ .Chart.Name }}-exporter
+    spec:
+      containers:
+      - name: rabbitmq-exporter
+        image: kbudde/rabbitmq-exporter:latest
+        ports:
+        - containerPort: 9419
+          name: metrics
+        env:
+        - name: RABBIT_URL
+          value: "http://{{ .Chart.Name }}:15672"
+        - name: RABBIT_USER
+          value: {{ .Values.auth.username | quote }}
+        - name: RABBIT_PASSWORD
+          value: {{ .Values.auth.password | quote }}
