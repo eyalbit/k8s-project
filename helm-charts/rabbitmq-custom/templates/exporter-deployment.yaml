@@ -22,7 +22,7 @@ spec:
           name: metrics
         env:
         - name: RABBIT_URL
-          value: "http://{{ .Chart.Name }}:15672"
+          value: "http://rabbitmq:15672"
         - name: RABBIT_USER
           value: {{ .Values.auth.username | quote }}
         - name: RABBIT_PASSWORD
